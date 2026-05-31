@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GrowthOS Automation Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Marketing Automation</p>
+          <h1>GrowthOS Automation Studio</h1>
+          <p class="subhead">Create platform-native posts, review every draft, then publish approved content through your own API endpoints or automation webhooks.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="resetButton" type="button" aria-label="Reset workspace" title="Reset workspace">R</button>
+          <button class="primary-button" id="generateButton" type="button">Generate Review Queue</button>
+        </div>
+      </header>
+
+      <section class="notice">
+        <strong>Review gate enabled.</strong>
+        API keys are stored only in this browser. For production, route posting through a backend or automation service so secret keys are not exposed in frontend code.
+      </section>
+
+      <div class="app-grid">
+        <aside class="setup-panel">
+          <form id="growthForm" class="stack">
+            <div class="panel-header">
+              <h2>Product Inputs</h2>
+              <span id="saveStatus" class="status-pill">Draft saved</span>
+            </div>
+
+            <label>
+              Product Name
+              <input name="productName" placeholder="Example: LaunchPad CRM" autocomplete="off" />
+            </label>
+
+            <label>
+              Category
+              <input name="category" placeholder="AI tool, SaaS, mobile app, marketplace..." autocomplete="off" />
+            </label>
+
+            <label>
+              Description
+              <textarea name="description" rows="4" placeholder="What does the product do, and why does it matter?"></textarea>
+            </label>
+
+            <label>
+              Core Features
+              <textarea name="features" rows="4" placeholder="List the main capabilities users rely on."></textarea>
+            </label>
+
+            <label>
+              Unique Features
+              <textarea name="uniqueFeatures" rows="3" placeholder="What feels surprising, faster, cheaper, or more useful?"></textarea>
+            </label>
+
+            <label>
+              Target Audience
+              <textarea name="audience" rows="3" placeholder="Who should care? Include roles and communities."></textarea>
+            </label>
+
+            <label>
+              Website/App Link
+              <input name="link" placeholder="https://..." autocomplete="off" />
+            </label>
+
+            <label>
+              Additional Context
+              <textarea name="extraContext" rows="3" placeholder="Founder story, competitors, traction, constraints, tone, or launch goals."></textarea>
+            </label>
+          </form>
+
+          <section class="stack connector-section">
+            <div class="panel-header">
+              <h2>Platform Connectors</h2>
+              <button id="maskButton" type="button">Hide Keys</button>
+            </div>
+            <div id="connectorList" class="connector-list"></div>
+          </section>
+        </aside>
+
+        <section class="work-panel">
+          <section class="control-panel">
+            <div>
+              <h2>Automation Setup</h2>
+              <p>Pick platforms, generate drafts from the GrowthOS rules, approve the ones you like, then publish only those approved posts.</p>
+            </div>
+
+            <div class="automation-controls">
+              <label>
+                Posts per platform
+                <input name="postCount" id="postCount" type="number" min="1" max="5" value="2" />
+              </label>
+
+              <label>
+                Campaign Goal
+                <select id="campaignGoal">
+                  <option value="conversation">Conversation</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="launch">Launch awareness</option>
+                  <option value="community">Community building</option>
+                </select>
+              </label>
+
+              <label>
+                Review Mode
+                <select id="reviewMode">
+                  <option value="manual">Manual approval required</option>
+                  <option value="highScore">Auto-approve score 90+</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="platform-picker" id="platformPicker" aria-label="Platforms"></div>
+
+            <div class="action-row">
+              <button id="copyPromptButton" type="button">Copy GrowthOS Prompt</button>
+              <button id="downloadButton" type="button">Download Queue</button>
+              <button class="primary-button" id="publishButton" type="button">Publish Approved</button>
+            </div>
+          </section>
+
+          <section class="queue-panel">
+            <div class="panel-header">
+              <h2>Review Queue</h2>
+              <span id="queueStats" class="status-pill">0 drafts</span>
+            </div>
+            <div id="reviewQueue" class="review-queue">
+              <div class="empty-state">
+                Fill in the product details, connect at least one platform endpoint, then generate a review queue.
+              </div>
+            </div>
+          </section>
+
+          <section class="prompt-panel">
+            <details>
+              <summary>GrowthOS Guidelines Prompt</summary>
+              <textarea id="promptOutput" spellcheck="false" aria-label="Generated GrowthOS prompt"></textarea>
+            </details>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
